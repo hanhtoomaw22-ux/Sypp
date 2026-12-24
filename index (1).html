@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shwe Yi Phoo Pwint အတွက် ခရစ္စမတ်လက်ဆောင် ❤️</title>
+    <style>
+        /* အခြေခံ အရောင်နှင့် စာလုံးပုံစံများ */
+        :root {
+            --bg-dark: #1f040b;
+            --bg-burgundy: #3b0816;
+            --rose-gold: #e5b3a3;
+            --soft-pink: #ffccd5;
+            --deep-pink: #ff4d6d;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(229, 179, 163, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Pyidaungsu", "Myanmar3", "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top center, #4a0d1e 0%, var(--bg-dark) 100%);
+            color: #fff5f7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* နှင်းကျခြင်းနှင့် အလင်းပွင့်များအတွက် Canvas */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* အပေါ်ပိုင်း ခရစ္စမတ် မီးလုံးတန်းလေးများ */
+        .lights-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 10;
+            pointer-events: none;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .light {
+            width: 10px;
+            height: 14px;
+            border-radius: 50%;
+            margin-top: 2px;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .light:nth-child(3n+1) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0.2s; }
+        .light:nth-child(3n+2) { background: #ff4d6d; box-shadow: 0 0 12px #ff4d6d; animation-delay: 0.8s; }
+        .light:nth-child(3n+3) { background: #e5b3a3; box-shadow: 0 0 12px #e5b3a3; animation-delay: 1.4s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.4; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* အဓိက စာမျက်နှာ အပိုင်းများ */
+        .screen {
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .hidden {
+            display: none !important;
+            opacity: 0;
+        }
+
+        /* Glassmorphism ကတ်ဒီဇိုင်း */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px 24px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(229, 179, 163, 0.08);
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* စာသား အလှဆင်မှုများ */
+        .subtitle {
+            color: var(--rose-gold);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        h1.main-name {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, var(--soft-pink), var(--rose-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 20px rgba(255, 77, 109, 0.3);
+        }
+
+        .greeting {
+            font-size: 1.1rem;
+            color: #f8e1e7;
+            margin-bottom: 24px;
+        }
+
+        /* နှလုံးသား Animation */
+        .glowing-heart {
+            font-size: 3.5rem;
+            display: inline-block;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.8));
+            animation: heartbeat 1.5s infinite ease-in-out;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.18); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.12); }
+            60% { transform: scale(1); }
+        }
+
+        /* ခလုတ်ဒီဇိုင်း */
+        .btn-romantic {
+            background: linear-gradient(135deg, #d6336c, #ff6b8b);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(214, 51, 108, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-romantic:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 12px rgba(214, 51, 108, 0.4);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--rose-gold);
+            border: 1px solid var(--rose-gold);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 18px;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:active {
+            background: rgba(229, 179, 163, 0.2);
+            transform: scale(0.96);
+        }
+
+        /* အမှတ်တရ ရက်စွဲ Badge */
+        .anniversary-badge {
+            display: inline-block;
+            background: rgba(229, 179, 163, 0.15);
+            border: 1px solid rgba(229, 179, 163, 0.4);
+            color: var(--rose-gold);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* စာသား အပိုင်း */
+        .letter-content {
+            text-align: left;
+            font-size: 1rem;
+            color: #fcebf0;
+            line-height: 1.9;
+        }
+
+        .letter-content p {
+            margin-bottom: 16px;
+            opacity: 0;
+            transform: translateY(12px);
+            animation: fadeUpText 0.8s forwards;
+        }
+
+        .letter-content p:nth-child(1) { animation-delay: 0.2s; }
+        .letter-content p:nth-child(2) { animation-delay: 0.6s; }
+        .letter-content p:nth-child(3) { animation-delay: 1.0s; }
+        .letter-content p:nth-child(4) { animation-delay: 1.4s; }
+        .letter-content p:nth-child(5) { animation-delay: 1.8s; }
+
+        @keyframes fadeUpText {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .signature {
+            text-align: right;
+            font-weight: 600;
+            color: var(--rose-gold);
+            margin-top: 20px;
+            font-size: 1.05rem;
+        }
+
+        /* ရိုမန်းတစ် ဂိမ်းအသေးစား */
+        #game-area {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(229, 179, 163, 0.3);
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .game-heart {
+            position: absolute;
+            font-size: 2.2rem;
+            cursor: pointer;
+            user-select: none;
+            animation: popIn 0.3s ease;
+            filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.7));
+            padding: 8px;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .score-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--soft-pink);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            padding: 0 5px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff758f, #ff4d6d, #e5b3a3);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* ထိလိုက်တိုင်း လွင့်ထွက်မည့် နှလုံးသားနှင့် အလင်းပွင့်များ */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99;
+            font-size: 1.4rem;
+            animation: floatUpParticle 1.2s ease-out forwards;
+        }
+
+        @keyframes floatUpParticle {
+            0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.3); opacity: 0; }
+        }
+
+        /* ဖွင့်လိုက်သည့် အခါ ဖြစ်ပေါ်မည့် Flash Fade Transition */
+        #opening-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, #ffccd5 0%, #4a0d1e 100%);
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        /* အဆုံးသတ် နှင်းဆီနှင့် အလှဆင်မှု */
+        .rose-divider {
+            font-size: 1.4rem;
+            letter-spacing: 8px;
+            margin: 15px 0;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ခရစ္စမတ် မီးလုံးတန်း -->
+    <div class="lights-container" id="lights-container"></div>
+
+    <!-- နှင်းကျခြင်း Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Opening Animation Flash -->
+    <div id="opening-overlay"></div>
+
+    <!-- ၁။ အဖွင့် စာမျက်နှာ (Opening Screen) -->
+    <section id="screen-opening" class="screen">
+        <div class="glass-card">
+            <div class="glowing-heart">❤️</div>
+            <div class="subtitle">🎄 Merry Christmas 2026 🎄</div>
+            <h1 class="main-name">Shwe Yi Phoo Pwint</h1>
+            <p class="greeting">
+                ဒီခရစ္စမတ်ညလေးမှာ သဲအတွက် ကို သီးသန့်ပြင်ဆင်ထားတဲ့ လက်ဆောင်လေးတစ်ခု ရှိပါတယ်...
+            </p>
+            <div class="rose-divider">🌹 ✨ 🌹</div>
+            <button class="btn-romantic" id="btn-open">
+                Open Your Surprise 💌
+            </button>
+        </div>
+    </section>
+
+    <!-- ၂။ ခရစ္စမတ် စာလေး (Personalized Romantic Letter) -->
+    <section id="screen-letter" class="screen hidden">
+        <div class="glass-card">
+            <div class="anniversary-badge">✨ ကိုတို့ရဲ့ အမှတ်တရနေ့ • 3 December 2023 ✨</div>
+            <h2 style="color: var(--soft-pink); margin-bottom: 18px; font-size: 1.4rem;">
+                သို့... ရွှေရည်ဖူးပွင့် ❤️
+            </h2>
+            
+            <div class="letter-content">
+                <p>
+                    ပျော်ရွှင်စရာ ခရစ္စမတ်လေး ဖြစ်ပါစေနော် သဲ။
+                </p>
+                <p>
+                    ကိုတို့ စကားမပြောဖြစ်ကြတာ လအနည်းငယ် ကြာသွားပြီဆိုပေမယ့် သဲက ကို့ရင်ထဲမှာ အခုထိ အထူးခြားဆုံး လူတစ်ယောက်အဖြစ် ရှိနေတုန်းပါပဲ။
+                </p>
+                <p>
+                    အရင်က အတူတူ စကားတွေပြောခဲ့ကြတာတွေ၊ ရယ်မောခဲ့ကြတဲ့ လှပတဲ့ အမှတ်တရလေးတွေကို ကို အခုထိ သတိရနေမိပါတယ်။ အထူးသဖြင့် ၂၀၂၃ ခုနှစ် ဒီဇင်ဘာ ၃ ရက်နေ့ကနေ စခဲ့တဲ့ အချိန်လေးတွေဟာ ကို့အတွက် ဘယ်တော့မှ မမေ့နိုင်တဲ့ အဖိုးတန်အမှတ်တရတွေပါ။
+                </p>
+                <p>
+                    ဒီစာလေးကို ရေးရတဲ့ အဓိကရည်ရွယ်ချက်က သဲကို ဘာဖိအားမှ မပေးချင်ပါဘူး။ စာပြန်ဖို့လည်း မလိုပါဘူးနော်။ ဒီခရစ္စမတ်အချိန်အခါလေးမှာ သဲ တကယ်ပျော်ရွှင်နေဖို့၊ ကျန်းမာနေဖို့နဲ့ သဲ လိုချင်တဲ့ အရာလေးတွေ အကုန်ပြည့်စုံဖို့ပဲ စိတ်ရင်းနဲ့ ဆုတောင်းပေးချင်ရုံပါပဲ။
+                </p>
+                <p>
+                    အမြဲတမ်း ပြုံးပျော်နေပါနော်... သဲ။
+                </p>
+            </div>
+
+            <div class="signature">
+                — အမြဲတမ်း သတိရနေတဲ့ ကို 🤍
+            </div>
+
+            <button class="btn-romantic" id="btn-to-final" style="margin-top: 25px;">
+                နောက်ဆုံး ဆုတောင်းလေး ကြည့်မယ် ✨
+            </button>
+        </div>
+    </section>
+
+    <!-- ၃။ ရိုမန်းတစ် ဂိမ်းအသေးစား (Mini Romantic Game) -->
+    <section id="screen-game" class="screen hidden">
+        <div class="glass-card">
+            <h2 style="color: var(--rose-gold); font-size: 1.35rem; margin-bottom: 8px;">
+                နှလုံးသားလေးတွေ စုမယ် ❤️
+            </h2>
+            <p style="font-size: 0.92rem; color: #f8e1e7; margin-bottom: 12px;">
+                ပေါ်လာတဲ့ နှလုံးသားလေး ၁၀ ခုကို နှိပ်ပြီး ကို ရေးထားတဲ့ စာလေးကို ဖွင့်လိုက်ပါနော် သဲ
+            </p>
+
+            <div class="score-bar">
+                <span>စုမိသော နှလုံးသား:</span>
+                <span id="score-text" style="font-weight: bold; color: #ff758f;">0 / 10</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div id="game-area"></div>
+
+            <button class="btn-outline" id="btn-back-opening">
+                ← အရှေ့ ပြန်သွားမယ်
+            </button>
+        </div>
+    </section>
+
+    <!-- ၄။ နောက်ဆုံး အံ့အားသင့်စရာ ဆုတောင်း (Final Surprise Message) -->
+    <section id="screen-final" class="screen hidden">
+        <div class="glass-card">
+            <div class="glowing-heart">🎄❤️✨</div>
+            <h2 style="color: var(--rose-gold); font-size: 1.5rem; margin-bottom: 12px;">
+                Merry Christmas ပါနော် သဲ
+            </h2>
+            <p style="font-size: 1.05rem; color: #fff0f3; margin-bottom: 18px;">
+                သဲရဲ့ နေ့ရက်တိုင်းဟာ ဒီနှင်းပွင့်လေးတွေလို လှပပြီး ခရစ္စမတ်မီးလုံးလေးတွေလို နွေးထွေးတောက်ပနေပါစေ။
+            </p>
+            <div class="anniversary-badge">3 December 2023 • Forever Special</div>
+            <p style="font-size: 0.95rem; color: var(--soft-pink); margin-bottom: 20px;">
+                ဒီလက်ဆောင်လေးကို အဆုံးထိ ဖွင့်ကြည့်ပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ အမြဲတမ်း ပျော်ရွှင်ပါစေ သဲ 🌹
+            </p>
+            <button class="btn-romantic" id="btn-replay">
+                အစကနေ ပြန်ကြည့်မယ် ✨
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // --- ၁။ ခရစ္စမတ် မီးလုံးတန်း ဖန်တီးခြင်း ---
+        const lightsContainer = document.getElementById('lights-container');
+        const lightCount = Math.floor(window.innerWidth / 32);
+        for (let i = 0; i < lightCount; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = 'light';
+            lightsContainer.appendChild(bulb);
+        }
+
+        // --- ၂။ နှင်းကျခြင်း Animation (Low-end ဖုန်းများအတွက် Optimized) ---
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const maxFlakes = window.innerWidth < 600 ? 45 : 75;
+        for (let i = 0; i < maxFlakes; i++) {
+            snowflakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2.5 + 1,
+                speed: Math.random() * 1 + 0.4,
+                wind: Math.random() * 0.5 - 0.25,
+                opacity: Math.random() * 0.6 + 0.2
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < snowflakes.length; i++) {
+                const f = snowflakes[i];
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 240, 245, ${f.opacity})`;
+                ctx.fill();
+
+                f.y += f.speed;
+                f.x += f.wind;
+
+                if (f.y > height) {
+                    f.y = -5;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        // --- ၃။ ထိလိုက်သည့်နေရာတွင် နှလုံးသားနှင့် အလင်းပွင့်များ ထွက်ပေါ်စေခြင်း ---
+        function spawnBurst(x, y, count = 6) {
+            const icons = ['❤️', '💖', '✨', '🌹', '🤍'];
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                particle.textContent = icons[Math.floor(Math.random() * icons.length)];
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 40 + Math.random() * 60;
+                particle.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                particle.style.setProperty('--ty', `${Math.sin(angle) * dist - 40}px`);
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1200);
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                spawnBurst(e.clientX, e.clientY, 4);
+            }
+        });
+
+        // --- ၄။ စာမျက်နှာ ကူးပြောင်းမှုများ ---
+        const screenOpening = document.getElementById('screen-opening');
+        const screenLetter = document.getElementById('screen-letter');
+        const screenGame = document.getElementById('screen-game');
+        const screenFinal = document.getElementById('screen-final');
+        const overlay = document.getElementById('opening-overlay');
+
+        function switchScreen(from, to, withFlash = false) {
+            if (withFlash) {
+                overlay.style.opacity = '0.9';
+                setTimeout(() => {
+                    from.classList.add('hidden');
+                    to.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    overlay.style.opacity = '0';
+                }, 400);
+            } else {
+                from.classList.add('hidden');
+                to.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        document.getElementById('btn-open').addEventListener('click', (e) => {
+            spawnBurst(e.clientX, e.clientY, 15);
+            startGame();
+            switchScreen(screenOpening, screenGame, true);
+        });
+
+        document.getElementById('btn-to-final').addEventListener('click', (e) => {
+            spawnBurst(e.clientX, e.clientY, 15);
+            switchScreen(screenLetter, screenFinal, true);
+        });
+
+        document.getElementById('btn-back-opening').addEventListener('click', () => {
+            stopGame();
+            switchScreen(screenGame, screenOpening, false);
+        });
+
+        document.getElementById('btn-replay').addEventListener('click', () => {
+            switchScreen(screenFinal, screenOpening, true);
+        });
+
+        // --- ၅။ ရိုမန်းတစ် ဂိမ်းအသေးစား (Catch the Hearts) ---
+        const gameArea = document.getElementById('game-area');
+        const scoreText = document.getElementById('score-text');
+        const progressFill = document.getElementById('progress-fill');
+        let score = 0;
+        const targetScore = 10;
+        let gameTimer = null;
+
+        function startGame() {
+            score = 0;
+            updateScoreUI();
+            gameArea.innerHTML = '';
+            spawnGameHeart();
+            if (gameTimer) clearInterval(gameTimer);
+            gameTimer = setInterval(() => {
+                if (gameArea.children.length < 2) {
+                    spawnGameHeart();
+                }
+            }, 900);
+        }
+
+        function stopGame() {
+            if (gameTimer) clearInterval(gameTimer);
+            gameArea.innerHTML = '';
+        }
+
+        function updateScoreUI() {
+            scoreText.textContent = `${score} / ${targetScore}`;
+            progressFill.style.width = `${(score / targetScore) * 100}%`;
+        }
+
+        function spawnGameHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'game-heart';
+            const emojis = ['❤️', '💖', '💕', '🌹'];
+            heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+            const maxX = gameArea.clientWidth - 60;
+            const maxY = gameArea.clientHeight - 60;
+            heart.style.left = `${Math.max(10, Math.random() * maxX)}px`;
+            heart.style.top = `${Math.max(10, Math.random() * maxY)}px`;
+
+            heart.addEventListener('click', (e) => {
+                e.stopPropagation();
+                spawnBurst(e.clientX, e.clientY, 8);
+                heart.remove();
+                score++;
+                updateScoreUI();
+
+                if (score >= targetScore) {
+                    stopGame();
+                    setTimeout(() => {
+                        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 25);
+                        switchScreen(screenGame, screenLetter, true);
+                    }, 300);
+                } else {
+                    spawnGameHeart();
+                }
+            });
+
+            gameArea.appendChild(heart);
+
+            // ၂.၅ စက္ကန့်အတွင်း မနှိပ်မိပါက အခြားနေရာ ပြောင်းပေးမည်
+            setTimeout(() => {
+                if (heart.parentElement) {
+                    heart.remove();
+                }
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
